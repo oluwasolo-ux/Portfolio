@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oluwafemi Olowu — Account Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0D2137;
+  --navy2:#1A3C5E;
+  --gold:#C9A84C;
+  --gold2:#E8C96A;
+  --cream:#F9F6F0;
+  --white:#FFFFFF;
+  --text:#1A1A1A;
+  --muted:#5A6270;
+  --light:#EAF1F8;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,33,55,0.97);backdrop-filter:blur(8px);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:20px;letter-spacing:1px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:13px;letter-spacing:.5px;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+
+/* HERO */
+#hero{min-height:100vh;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 55%,#1e4d7a 100%);display:flex;align-items:center;padding:0 8%;position:relative;overflow:hidden}
+.hero-bg-circle{position:absolute;border-radius:50%;border:1px solid rgba(201,168,76,0.12)}
+.hero-bg-circle:nth-child(1){width:600px;height:600px;right:-150px;top:-100px}
+.hero-bg-circle:nth-child(2){width:400px;height:400px;right:-50px;top:50px;border-color:rgba(201,168,76,0.08)}
+.hero-content{position:relative;z-index:2;max-width:680px}
+.hero-tag{display:inline-block;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);color:var(--gold2);padding:6px 16px;border-radius:20px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:28px}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6vw,80px);color:var(--white);line-height:1.05;margin-bottom:16px;font-weight:600}
+.hero-name em{color:var(--gold);font-style:italic}
+.hero-tagline{font-size:18px;color:rgba(255,255,255,0.72);margin-bottom:12px;font-weight:300;max-width:520px}
+.hero-sub{font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:40px;max-width:480px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:var(--navy);padding:13px 30px;border-radius:4px;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.3px;transition:all .2s}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn-outline{border:1px solid rgba(255,255,255,0.35);color:var(--white);padding:13px 30px;border-radius:4px;text-decoration:none;font-size:14px;font-weight:300;transition:all .2s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-stats{display:flex;gap:36px;margin-top:56px;padding-top:36px;border-top:1px solid rgba(255,255,255,0.1)}
+.stat-item .num{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold);font-weight:600;line-height:1}
+.stat-item .label{font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px;letter-spacing:.3px}
+
+/* SECTIONS */
+section{padding:90px 8%}
+.section-tag{display:inline-block;background:var(--light);color:var(--navy2);padding:5px 14px;border-radius:20px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;font-weight:500}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,48px);color:var(--navy);font-weight:600;line-height:1.15;margin-bottom:8px}
+.section-subtitle{font-size:15px;color:var(--muted);max-width:540px;margin-bottom:48px}
+.gold-line{width:48px;height:3px;background:var(--gold);border-radius:2px;margin:16px 0 48px}
+
+/* ABOUT */
+#about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;align-items:center}
+.about-avatar{width:100%;max-width:320px;aspect-ratio:3/4;background:linear-gradient(140deg,var(--navy) 0%,var(--navy2) 100%);border-radius:4px;display:flex;align-items:center;justify-content:center;position:relative}
+.avatar-initials{font-family:'Cormorant Garamond',serif;font-size:80px;color:var(--gold);font-weight:600;opacity:.9}
+.avatar-badge{position:absolute;bottom:24px;right:-20px;background:var(--gold);color:var(--navy);padding:10px 18px;border-radius:4px;font-size:12px;font-weight:500;letter-spacing:.5px;box-shadow:0 4px 20px rgba(201,168,76,0.4)}
+.about-body p{font-size:15px;color:var(--muted);margin-bottom:16px;line-height:1.8}
+.about-body strong{color:var(--navy);font-weight:500}
+
+/* ACHIEVEMENTS */
+#achievements{background:var(--navy);padding:72px 8%}
+#achievements .section-title{color:var(--white)}
+#achievements .section-subtitle{color:rgba(255,255,255,0.55)}
+#achievements .section-tag{background:rgba(201,168,76,0.15);color:var(--gold2)}
+.achiev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.achiev-card{border:1px solid rgba(201,168,76,0.2);border-radius:4px;padding:28px 24px;transition:all .25s;cursor:default}
+.achiev-card:hover{border-color:var(--gold);background:rgba(201,168,76,0.05);transform:translateY(-3px)}
+.achiev-num{font-family:'Cormorant Garamond',serif;font-size:44px;color:var(--gold);font-weight:600;line-height:1}
+.achiev-label{font-size:13px;color:rgba(255,255,255,0.6);margin-top:8px;line-height:1.5}
+
+/* SKILLS */
+#skills{background:var(--cream)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.skill-group{background:var(--white);border-radius:4px;padding:28px;border:1px solid rgba(0,0,0,0.06)}
+.skill-group-title{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:16px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.skill-tag{background:var(--light);color:var(--navy2);padding:5px 12px;border-radius:3px;font-size:12px;font-weight:400}
+
+/* EXPERIENCE */
+#experience{background:var(--white)}
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--gold),rgba(201,168,76,0.1))}
+.timeline-item{margin-bottom:48px;position:relative}
+.timeline-dot{position:absolute;left:-35px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--white);border:2px solid var(--gold)}
+.timeline-date{font-size:11px;letter-spacing:1px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;font-weight:500}
+.timeline-role{font-size:18px;font-weight:500;color:var(--navy);margin-bottom:3px}
+.timeline-company{font-size:13px;color:var(--muted);margin-bottom:14px}
+.timeline-points{list-style:none;display:flex;flex-direction:column;gap:7px}
+.timeline-points li{font-size:14px;color:var(--muted);padding-left:16px;position:relative;line-height:1.65}
+.timeline-points li::before{content:'—';position:absolute;left:0;color:var(--gold);font-size:11px;top:2px}
+
+/* CERTIFICATIONS */
+#certifications{background:var(--cream)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.cert-card{background:var(--white);border:1px solid rgba(0,0,0,0.07);border-radius:4px;padding:22px 24px;display:flex;align-items:flex-start;gap:14px;transition:box-shadow .2s}
+.cert-card:hover{box-shadow:0 4px 24px rgba(26,60,94,0.1)}
+.cert-icon{width:36px;height:36px;border-radius:3px;background:var(--light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cert-icon svg{width:18px;height:18px;fill:none;stroke:var(--navy2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cert-name{font-size:13px;font-weight:500;color:var(--navy);margin-bottom:3px}
+.cert-issuer{font-size:12px;color:var(--muted)}
+
+/* AWARD */
+.award-banner{background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 100%);border-radius:4px;padding:36px 40px;display:flex;align-items:center;gap:32px;margin-top:48px;flex-wrap:wrap}
+.award-icon{font-family:'Cormorant Garamond',serif;font-size:48px;color:var(--gold);line-height:1}
+.award-text .award-title{font-size:20px;font-weight:500;color:var(--white);margin-bottom:4px}
+.award-text .award-sub{font-size:13px;color:rgba(255,255,255,0.55)}
+
+/* CONTACT */
+#contact{background:var(--navy);text-align:center}
+#contact .section-title{color:var(--white)}
+#contact .section-subtitle{color:rgba(255,255,255,0.55);margin:0 auto 48px}
+.contact-cards{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:48px}
+.contact-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:4px;padding:20px 28px;text-align:center;min-width:180px;transition:all .2s}
+.contact-card:hover{border-color:var(--gold);background:rgba(201,168,76,0.08)}
+.contact-card .c-label{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.contact-card .c-val{font-size:14px;color:var(--white);font-weight:400}
+.contact-cta{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,44px);color:var(--white);margin-bottom:12px;font-weight:600}
+.contact-cta em{color:var(--gold);font-style:italic}
+.contact-p{font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:36px}
+.connect-btn{display:inline-block;background:var(--gold);color:var(--navy);padding:14px 36px;border-radius:4px;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.3px;transition:all .2s}
+.connect-btn:hover{background:var(--gold2);transform:translateY(-1px)}
+
+/* FOOTER */
+footer{background:rgba(0,0,0,0.4);text-align:center;padding:18px;font-size:12px;color:rgba(255,255,255,0.3)}
+
+@media(max-width:768px){
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .hero-stats{gap:24px;flex-wrap:wrap}
+  nav{padding:0 5%}
+  .nav-links{gap:16px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">OO</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#achievements">Impact</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Open to opportunities</div>
+    <h1 class="hero-name">Oluwafemi<br><em>Olowu</em></h1>
+    <p class="hero-tagline">Turning Customers Into Long-Term Partners.</p>
+    <p class="hero-sub">Account Manager & Customer Success Leader with 8+ years driving retention, adoption, and revenue growth across enterprise accounts in SaaS and EdTech.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get In Touch</a>
+      <a href="#experience" class="btn-outline">View Experience</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="num">90%</div><div class="label">Client Retention Rate</div></div>
+      <div class="stat-item"><div class="num">80+</div><div class="label">Enterprise Accounts</div></div>
+      <div class="stat-item"><div class="num">8+</div><div class="label">Years Experience</div></div>
+      <div class="stat-item"><div class="num">2024</div><div class="label">First Class Service Award</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="about-avatar">
+        <div class="avatar-initials">OO</div>
+        <div class="avatar-badge">Lagos, Nigeria</div>
+      </div>
+    </div>
+    <div class="about-body">
+      <div class="section-tag">About Me</div>
+      <h2 class="section-title">Customer-obsessed.<br>Results-driven.</h2>
+      <div class="gold-line"></div>
+      <p>I'm a <strong>Customer Success and Account Management professional</strong> who measures personal success by my customers' success. With over 8 years working across telecom (MTN Nigeria) and EdTech (Edves Incorporation), I've built a reputation for earning trust quickly, preventing churn proactively, and growing revenue within existing accounts.</p>
+      <p>I specialise in <strong>owning the full post-onboarding lifecycle</strong> — from health monitoring and feature adoption to QBRs, renewal management, and upsell execution. I'm certified in HubSpot CRM and have led the end-to-end implementation of omnichannel platforms that transformed how teams engage with customers at scale.</p>
+      <p>In 2024, I was recognised with the <strong>First Class Service Award</strong> for outstanding excellence — a reflection of what happens when you treat every customer relationship as a genuine partnership.</p>
+    </div>
+  </div>
+</section>
+
+<section id="achievements" style="padding:72px 8%;background:var(--navy)">
+  <div class="section-tag" style="background:rgba(201,168,76,0.15);color:var(--gold2)">Measurable Impact</div>
+  <h2 class="section-title" style="color:var(--white)">Numbers that speak.</h2>
+  <div class="gold-line"></div>
+  <div class="achiev-grid">
+    <div class="achiev-card"><div class="achiev-num">90%</div><div class="achiev-label">Client retention rate consistently achieved across regional portfolios</div></div>
+    <div class="achiev-card"><div class="achiev-num">80+</div><div class="achiev-label">Enterprise accounts managed as primary point of contact</div></div>
+    <div class="achiev-card"><div class="achiev-num">100%</div><div class="achiev-label">CRM data accuracy maintained across all client interactions</div></div>
+    <div class="achiev-card"><div class="achiev-num">4+</div><div class="achiev-label">Core product capabilities driven to active adoption per account</div></div>
+    <div class="achiev-card"><div class="achiev-num">↓</div><div class="achiev-label">Reduced support escalations via proactive training and onboarding programmes</div></div>
+    <div class="achiev-card"><div class="achiev-num">★</div><div class="achiev-label">First Class Service Award 2024 — exceptional performance & delivery</div></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-tag">Expertise</div>
+  <h2 class="section-title">What I bring to the table.</h2>
+  <div class="gold-line"></div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Customer Success</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Churn Prevention</span>
+        <span class="skill-tag">Health Monitoring</span>
+        <span class="skill-tag">QBRs</span>
+        <span class="skill-tag">NPS / CSAT</span>
+        <span class="skill-tag">Retention Strategy</span>
+        <span class="skill-tag">Feature Adoption</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Account Management</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Renewal Management</span>
+        <span class="skill-tag">Upsell & Cross-sell</span>
+        <span class="skill-tag">Contract Negotiation</span>
+        <span class="skill-tag">Stakeholder Comms</span>
+        <span class="skill-tag">Escalation Mgmt</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">CRM & Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">HubSpot</span>
+        <span class="skill-tag">Freshdesk</span>
+        <span class="skill-tag">Omnichannel Platforms</span>
+        <span class="skill-tag">Ticketing Systems</span>
+        <span class="skill-tag">KPI Dashboards</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Leadership & Strategy</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Team Coaching</span>
+        <span class="skill-tag">Cross-functional Collab</span>
+        <span class="skill-tag">Data-driven Insights</span>
+        <span class="skill-tag">VOC Advocacy</span>
+        <span class="skill-tag">Success Planning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-tag">Career Journey</div>
+  <h2 class="section-title">Where I've made an impact.</h2>
+  <div class="gold-line"></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Sep 2024 – Present</div>
+      <div class="timeline-role">Key Account Manager Lead</div>
+      <div class="timeline-company">Edves Incorporation · Lagos, Nigeria</div>
+      <ul class="timeline-points">
+        <li>Own relationships with highest-value accounts, serving as primary trusted advisor and driving long-term retention and revenue growth.</li>
+        <li>Conduct executive-level QBRs presenting measurable ROI, usage insights, and forward-looking success plans.</li>
+        <li>Lead contract renewal cycles and pricing negotiations; proactively intervene on at-risk accounts before churn occurs.</li>
+        <li>Designed and launched client-facing webinar and training programmes, boosting feature adoption and reducing escalations.</li>
+        <li>Serve as internal voice of the customer, synthesising feedback to influence product roadmap and business strategy.</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Jan 2023 – Aug 2024</div>
+      <div class="timeline-role">Regional Account Manager Lead</div>
+      <div class="timeline-company">Edves Incorporation · Lagos, Nigeria</div>
+      <ul class="timeline-points">
+        <li>Achieved 90% client retention across South-South/South-East zones, exceeding company benchmark.</li>
+        <li>Built and led a high-performing regional AM team with ongoing coaching and performance reviews.</li>
+        <li>Designed and managed company's CRM ticketing and omnichannel platform, standardising client workflows.</li>
+        <li>Produced weekly dashboards tracking CSAT, retention, feature adoption, and service quality KPIs.</li>
+        <li>Received the First Class Service Award 2024 for exceptional performance and service excellence.</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Mar 2021 – Dec 2022</div>
+      <div class="timeline-role">Customer Service Account Manager</div>
+      <div class="timeline-company">Edves Incorporation · Lagos, Nigeria</div>
+      <ul class="timeline-points">
+        <li>Managed 80+ client accounts as primary point of contact, achieving 80% retention within 12 months.</li>
+        <li>Drove revenue growth through targeted upsell and cross-sell initiatives within existing accounts.</li>
+        <li>Maintained 100% CRM accuracy across all interactions, agreements, and escalation outcomes.</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Jul 2012 – Sep 2016</div>
+      <div class="timeline-role">Customer Service Executive</div>
+      <div class="timeline-company">MTN Nigeria · Kwara, Nigeria</div>
+      <ul class="timeline-points">
+        <li>Handled 100+ daily customer interactions, consistently exceeding AHT, FCR, and CSAT KPIs.</li>
+        <li>Participated in QA programmes, scoring above company benchmark for call quality and compliance.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="award-banner">
+    <div class="award-icon">★</div>
+    <div class="award-text">
+      <div class="award-title">First Class Service Award — 2024</div>
+      <div class="award-sub">Awarded by Edves Incorporation in recognition of outstanding excellence in account management and service delivery</div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="section-tag">Certifications</div>
+  <h2 class="section-title">Credentials & Learning.</h2>
+  <div class="gold-line"></div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div><div class="cert-name">Introduction to CRM with HubSpot</div><div class="cert-issuer">HubSpot Academy</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <div><div class="cert-name">IBM Customer Engagement Specialist</div><div class="cert-issuer">IBM</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div><div class="cert-name">Customer Service Fundamentals</div><div class="cert-issuer">Saylor Academy</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div><div class="cert-name">Certified Modern Supervisor</div><div class="cert-issuer">ICPM</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.9 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <div><div class="cert-name">How May I Help You</div><div class="cert-issuer">MTN Skills Academy</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--navy);text-align:center">
+  <h2 class="contact-cta" style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,44px);color:var(--white);margin-bottom:12px;font-weight:600">Looking for an Account Manager who treats your<br>customers' success as <em style="color:var(--gold);font-style:italic">their own?</em></h2>
+  <p class="contact-p" style="font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:36px">Let's talk about how I can help drive retention, adoption, and growth across your customer base.</p>
+  <div class="contact-cards">
+    <div class="contact-card"><div class="c-label">Email</div><div class="c-val">oluwasolo@gmail.com</div></div>
+    <div class="contact-card"><div class="c-label">Phone</div><div class="c-val">+234 803 346 7601</div></div>
+    <div class="contact-card"><div class="c-label">Location</div><div class="c-val">Lagos, Nigeria</div></div>
+    <div class="contact-card"><div class="c-label">LinkedIn</div><div class="c-val">linkedin.com/in/oluwafemiolowu</div></div>
+  </div>
+  <a href="mailto:oluwasolo@gmail.com" class="connect-btn">Send Me a Message</a>
+</section>
+
+<footer>
+  <p>© 2025 Oluwafemi Olowu · Account Manager & Customer Success Leader</p>
+</footer>
+
+</body>
+</html>
